@@ -165,7 +165,6 @@ function formatTime(totalSeconds) {
 //todo 11: bikin fungsi updateDisplay()
 //tugasnya cuma 1 baris: ambil hasil formatTime(secondsLeft), taruh ke timeDisplay.textContent
 function updateDisplay() {
-  //todo: isi di sini
   timeDisplay.textContent = formatTime(secondsLeft);
 }
  
@@ -174,7 +173,6 @@ function updateDisplay() {
 //berdasarkan `mode`, terus kembalikan dalam DETIK (angka menit * 60)
 //hint: pakai if/else if, atau kalau mau lebih ringkas boleh pakai switch
 function getDurationForMode(mode) {
-  //todo: isi di sini
   if (mode === "focus") {
     return parseInt(focusInput.value) * 60;
   } else if (mode === "break") {
