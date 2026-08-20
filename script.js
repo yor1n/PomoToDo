@@ -49,6 +49,7 @@ function renderTasks() {
   let completedCount = tasks.filter(task => task.done === true).length;
   pendingCountEl.textContent = pendingCount;
   completedCountEl.textContent = completedCount;
+  saveTasks();
 }
 
 //todo 5: bikin fungsi buat generate 1 elemen <li> dari 1 object task
@@ -286,5 +287,37 @@ settingsBtn?.addEventListener("click", function () {
 updateDisplay();
 setActiveTabStyle();
 
-//panggil sekali di awal biar emptyState kebaca dengan benar
+loadTasks();
 renderTasks();
+
+//========== bagian 4: localStorage ==========
+ 
+//todo 25: bikin fungsi saveTasks()
+//tugasnya: ubah array `tasks` jadi string pakai JSON.stringify,
+//simpan ke localStorage pakai key "tasks"
+function saveTasks() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+ 
+//todo 26: panggil saveTasks() di dalam renderTasks(), di baris paling akhir
+//(cari function renderTasks() yang udah ada, tambahin 1 baris di akhirnya)
+//alasannya: renderTasks() selalu dipanggil tiap kali ada perubahan di `tasks`
+//(abis nambah/toggle/hapus), jadi ini titik paling pas buat auto-save
+
+
+
+//todo 27: bikin fungsi loadTasks()
+//tugasnya: baca dari localStorage pakai key "tasks"
+//hint: const saved = localStorage.getItem("tasks");
+//kalau `saved` ada isinya (bukan null), parse pakai JSON.parse, assign ke `tasks`
+//kalau nggak ada (localStorage masih kosong / user baru pertama kali buka),
+//biarkan `tasks` tetap array kosong seperti semula
+function loadTasks() {
+  const saved = localStorage.getItem("tasks");
+  if (saved) {
+    tasks = JSON.parse(saved);
+  }
+}
+ 
+//todo 28: panggil loadTasks() SEBELUM baris renderTasks() yang paling pertama
+//(cari baris paling bawah bagian 1: "renderTasks();" -- tambahin loadTasks() sebelumnya)
